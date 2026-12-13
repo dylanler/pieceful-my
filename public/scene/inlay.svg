@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" fill="none">
+  <defs>
+    <linearGradient id="g" x1=".1" y1="0" x2=".45" y2=".58">
+      <stop stop-color="#e5a549"/><stop offset=".16" stop-color="#ffe5a1"/>
+      <stop offset=".31" stop-color="#c98425"/><stop offset=".45" stop-color="#fff8c5"/>
+      <stop offset=".65" stop-color="#df962d"/><stop offset=".85" stop-color="#ffebaf"/>
+      <stop offset="1" stop-color="#ba701c"/>
+    </linearGradient>
+    <path id="sprig" d="M22 12Q39 4 57 12L77 14 57 16Q43 21 30 16Q41 14 42 12Q36 8 22 12Z M22 18Q34 18 38 22Q27 23 22 18Z M40 6Q48 3 54 9Z M79 14 85 11 91 14 85 17Z"/>
+    <radialGradient id="jade" cx=".3" cy=".3" r=".65">
+      <stop stop-color="#caedd2"/><stop offset=".32" stop-color="#4db085"/><stop offset="1" stop-color="#00523c"/>
+    </radialGradient>
+  </defs>
+  <g stroke="url(#g)" stroke-width="1.7">
+    <path d="M3 89V10Q3 3 10 3H89M26 68V29Q26 26 29 26H68"/>
+  </g>
+  <g fill="url(#g)">
+    <use href="#sprig"/><use href="#sprig" transform="matrix(0 1 1 0 0 0)"/>
+    <path d="M15 2 18 9 25 5 22 12 29 15 22 18 25 25 18 22 15 29 12 22 5 25 8 18 1 15 8 12 5 5 12 9Z"/>
+  </g>
+  <circle cx="15" cy="15" r="5.3" fill="url(#jade)" stroke="#7c4008" stroke-width="1.2"/>
+</svg>

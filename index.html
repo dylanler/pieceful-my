@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en-MY">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#1c100e" />
+    <meta name="description" content="Piece together five illustrated memories of Malaysia at a marble kopitiam table. A 3D jigsaw with gentle rain, warm keys and a cup of kopi-o." />
+    <title>Kenangan MY · Pieceful Malaysia</title>
+    <link rel="icon" type="image/webp" href="/scene/bunga.webp">
+    <link rel="preload" as="image" href="/puzzles/mamak.webp">
+    <link rel="preload" as="image" href="/scene/walnut.webp">
+  </head>
+  <body>
+    <main id="table">
+      <div id="world">
+        <canvas id="still" aria-hidden="true"></canvas>
+        <div class="lamp" aria-hidden="true"></div>
+        <div class="cloth" aria-hidden="true"></div>
+        <img class="palm left" src="/scene/palm.webp" alt="">
+        <img class="palm right" src="/scene/palm.webp" alt="">
+        <img class="flowers" src="/scene/flowers.webp" alt="">
+        <div class="kopi" aria-hidden="true">
+          <img src="/scene/kopi.webp" alt="">
+          <div class="steam"><i></i><i></i><i></i></div>
+        </div>
+        <div id="board">
+          <div class="frame">
+            <i></i><i></i><i></i><i></i>
+          </div>
+          <div class="inlay"><img id="ghostImage" alt="" draggable="false"></div>
+        </div>
+      </div>
+      <canvas id="game" aria-label="Jigsaw puzzle. Drag pieces into the frame or join matching pieces. Press R or right-click to rotate."></canvas>
+      <canvas id="weather" aria-hidden="true"></canvas>
+      <canvas id="sparks" aria-hidden="true"></canvas>
+      <header>
+        <div class="brand">
+          <img src="/scene/bunga.webp" alt="">
+          <div>
+            <h1>Kenangan<span>MY</span></h1>
+            <div class="sub">Pieceful Malaysia</div>
+          </div>
+        </div>
+        <div class="switcher">
+          <button class="circle prev" id="prev" title="Previous memory" aria-label="Previous memory"><i data-icon="chevron-left"></i></button>
+          <button id="album" aria-label="Choose a memory" title="Choose a memory">
+            <span class="eyebrow"><b></b> Memory <span id="number">01 / 05</span><b></b></span>
+            <span id="title">2AM Mamak Rain</span>
+          </button>
+          <button class="circle next" id="next" title="Next memory" aria-label="Next memory"><i data-icon="chevron-right"></i></button>
+        </div>
+        <nav class="options" aria-label="Game options">
+          <button class="circle" id="sound" title="Mute sound" aria-label="Mute sound" aria-pressed="true"><i data-icon="volume-2"></i></button>
+          <button class="circle" id="full" title="Full screen" aria-label="Full screen"><i data-icon="maximize"></i></button>
+          <button class="circle" id="help" title="How to play" aria-label="How to play"><i data-icon="circle-help"></i></button>
+        </nav>
+      </header>
+
+      <button id="photo" aria-label="Enlarge reference photo" title="View reference">
+        <img id="print" alt="" draggable="false">
+        <span class="tape"></span>
+        <span class="location"><span id="place"></span><svg viewBox="0 0 34 31" fill="none"><path d="M15 27C10 19 0 13 3 6Q8-2 16 10C25-5 35 3 29 12Q25 19 15 27Z" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></svg></span>
+        <span class="enlarge"><i data-icon="expand"></i></span>
+      </button>
+      <div id="status">
+        <div class="count"><i data-icon="puzzle"></i><span id="placed">16</span><span>/</span><span id="total">24</span> pieces</div>
+        <progress id="progress" value="16" max="24" aria-label="Pieces placed"></progress>
+        <span class="divider"></span>
+        <span class="time"><i data-icon="timer"></i><span id="time">00:00</span></span>
+      </div>
+      <div class="controls">
+        <nav id="toolbar" aria-label="Puzzle tools">
+          <button id="level" aria-haspopup="dialog" title="Difficulty and new puzzle"><i data-icon="grid-2x2"></i><span id="difficulty">24 pcs</span><i data-icon="chevron-down"></i></button>
+          <span class="divider"></span>
+          <button id="edges" aria-label="Edge pieces only" title="Edge pieces only" aria-pressed="false"><i data-icon="scan"></i><span>Edges</span></button>
+          <button id="ghost" aria-label="Ghost preview" title="Ghost preview" aria-pressed="true"><i data-icon="eye"></i><span>Ghost</span></button>
+          <button id="scatter" aria-label="Scatter pieces" title="Scatter loose pieces"><i data-icon="shuffle"></i><span>Scatter</span></button>
+          <button id="tidy" aria-label="Tidy tray" title="Tidy tray"><i data-icon="layout-grid"></i><span>Tidy</span></button>
+          <span class="divider"></span>
+          <button id="solve" aria-label="Auto-solve demo" title="Auto-solve demo"><i data-icon="sparkles"></i><span>Auto-solve</span></button>
+        </nav>
+        <div class="instructions">
+          <span><i data-icon="mouse"></i> Drag to move</span>
+          <b>·</b>
+          <span><kbd>R</kbd> or right-click to rotate</span>
+        </div>
+      </div>
+      <button id="rotate" class="circle" hidden title="Rotate piece" aria-label="Rotate piece"><i data-icon="rotate-cw"></i></button>
+      <div id="toast" role="status"></div>
+      <dialog id="modal" aria-labelledby="dialogTitle">
+        <button class="circle close" id="close" title="Close" aria-label="Close"><i data-icon="x"></i></button>
+        <div id="content"></div>
+      </dialog>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
