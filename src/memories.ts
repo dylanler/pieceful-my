@@ -4,7 +4,7 @@ export const memories = [
     title: '2AM Mamak Rain',
     place: 'Kuala Lumpur',
     caption:
-      '“Last round, lah.” Then the rain came down harder, and somehow we had another two hours of stories.',
+      '“One last round.” Then the rain came down harder, and somehow we had another two hours of stories.',
   },
   {
     id: 'penang',
